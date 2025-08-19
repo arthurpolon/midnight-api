@@ -12,7 +12,7 @@
     "format:check": "prettier --check ."
   },
   "imports": {
-    "#*": "./dist/src/*"
+    "#*": "./src/*"
   },
   "keywords": [],
   "author": "",

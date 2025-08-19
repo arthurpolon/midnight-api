@@ -1,8 +1,8 @@
 // index.js
+import { env } from '#lib/env.js'
 import { UsersController } from '#modules/users/controller.js'
 import { UsersModule } from '#modules/users/index.js'
 import { UsersRouter } from '#modules/users/router.js'
-import 'dotenv/config'
 import express from 'express'
 import './db/client.js'
 
@@ -12,7 +12,7 @@ app.use(express.json())
 const userModule = new UsersModule(UsersController, UsersRouter)
 userModule.configure(app)
 
-const port = '3000'
+const port = env.PORT
 app.listen(port, (error) => {
   if (error) {
     console.error(`Error starting server: ${error.message}`)
