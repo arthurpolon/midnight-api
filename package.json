@@ -5,14 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "tsx --watch src/index.ts",
-    "start": "node dist/index.js",
-    "build": "tsc",
+    "start": "node dist/src/index.js",
+    "build": "rm -rf ./dist && tsc",
     "type-check": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "imports": {
-    "#*": "./src/*"
+    "#*": "./dist/src/*"
   },
   "keywords": [],
   "author": "",
@@ -27,7 +27,6 @@
     "zod": "^4.0.17"
   },
   "devDependencies": {
-    "@tsconfig/node22": "^22.0.2",
     "@types/express": "^5.0.3",
     "@types/node": "^24.3.0",
     "@types/pg": "^8.15.5",

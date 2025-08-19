@@ -13,6 +13,11 @@ const userModule = new UsersModule(UsersController, UsersRouter)
 userModule.configure(app)
 
 const port = '3000'
-app.listen(port, () => {
+app.listen(port, (error) => {
+  if (error) {
+    console.error(`Error starting server: ${error.message}`)
+    return
+  }
+
   console.log(`Server is running at http://localhost:${port}`)
 })
