@@ -1,25 +1,14 @@
 import { UsersController } from '#modules/users/controller.js'
+import { UsersRepository } from '#modules/users/repository.js'
 import { UsersRouter } from '#modules/users/router.js'
 import type { Express } from 'express'
 
-export class UsersModule {
-  prefix = '/users'
+export function registerUsersModule(app: Express, prefix = '/users') {
+  const repo = new UsersRepository()
+  const controller = new UsersController(repo)
+  const router = new UsersRouter(controller)
 
-  controllerInstance: UsersController
-  routerInstance: UsersRouter
+  app.use(prefix, router.getInstance())
 
-  constructor(
-    private controller: typeof UsersController,
-    private router: typeof UsersRouter,
-  ) {
-    const controllerInstance = new this.controller()
-    const routerInstance = new this.router(controllerInstance)
-
-    this.controllerInstance = controllerInstance
-    this.routerInstance = routerInstance
-  }
-
-  configure(app: Express) {
-    app.use(this.prefix, this.routerInstance.router)
-  }
+  return { repo, controller, router }
 }

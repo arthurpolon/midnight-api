@@ -2,15 +2,23 @@ import { UsersController } from '#modules/users/controller.js'
 import { Router } from 'express'
 
 export class UsersRouter {
-  router: Router
+  private router: Router
 
-  constructor(private usersController: UsersController) {
+  constructor(private controller: UsersController) {
     this.router = Router()
 
-    this.router.get('/', this.usersController.getAll)
-    this.router.post('/', this.usersController.create)
-    this.router.get('/:id', this.usersController.findById)
-    this.router.put('/:id', this.usersController.update)
-    this.router.delete('/:id', this.usersController.delete)
+    this.bindRoutes()
+  }
+
+  private bindRoutes = () => {
+    this.router.get('/', this.controller.getAll.bind(this.controller))
+    this.router.post('/', this.controller.create.bind(this.controller))
+    this.router.get('/:id', this.controller.findById.bind(this.controller))
+    this.router.put('/:id', this.controller.update.bind(this.controller))
+    this.router.delete('/:id', this.controller.delete.bind(this.controller))
+  }
+
+  getInstance = () => {
+    return this.router
   }
 }

@@ -3,7 +3,7 @@ import z from 'zod'
 
 const envSchema = z.object({
   DATABASE_URL: z.url(),
-  PORT: z.string().min(4).max(4).regex(/^\d+$/, 'Invalid port'),
+  PORT: z.coerce.number().min(1024).max(65535),
 })
 
 export const env = envSchema.parse(process.env)

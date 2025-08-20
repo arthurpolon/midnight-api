@@ -1,16 +1,13 @@
 // index.js
 import { env } from '#lib/env.js'
-import { UsersController } from '#modules/users/controller.js'
-import { UsersModule } from '#modules/users/index.js'
-import { UsersRouter } from '#modules/users/router.js'
+import { registerUsersModule } from '#modules/users/index.js'
 import express from 'express'
 import './db/client.js'
 
 const app = express()
 app.use(express.json())
 
-const userModule = new UsersModule(UsersController, UsersRouter)
-userModule.configure(app)
+registerUsersModule(app, '/users')
 
 const port = env.PORT
 app.listen(port, (error) => {

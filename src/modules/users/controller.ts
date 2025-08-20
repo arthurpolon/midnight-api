@@ -1,11 +1,12 @@
-import { db } from '#db/client.js'
-import { usersTable } from '#db/schema.js'
+import type { UsersRepository } from '#modules/users/repository.js'
 import type { Request, Response } from 'express'
 import { UserValidator } from './validator.js'
 
 export class UsersController {
+  constructor(private repo: UsersRepository) {}
+
   async getAll(req: Request, res: Response) {
-    const users = await db.select().from(usersTable)
+    const users = await this.repo.findAll()
 
     return res.json(users)
   }
@@ -15,9 +16,9 @@ export class UsersController {
   async create(req: Request, res: Response) {
     const parsedBody = UserValidator.create(req.body)
 
-    await db.insert(usersTable).values(parsedBody)
+    const newUser = await this.repo.create(parsedBody)
 
-    return res.send('ok')
+    return res.json(newUser)
   }
 
   async update(req: Request, res: Response) {}
