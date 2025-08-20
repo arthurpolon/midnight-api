@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx --watch src/index.ts",
+    "debug": "tsx --watch --inspect-brk src/index.ts",
     "start": "node dist/src/index.js",
     "build": "rm -rf ./dist && tsc",
     "type-check": "tsc --noEmit",
