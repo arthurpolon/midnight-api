@@ -2,17 +2,17 @@ import { usersTable } from '#db/schema.js'
 import { createInsertSchema } from 'drizzle-zod'
 
 export class UserValidator {
-  static create(object: unknown) {
+  static create(body: unknown) {
     return createInsertSchema(usersTable)
       .omit({
         id: true,
         created_at: true,
         updated_at: true,
       })
-      .parse(object)
+      .parse(body)
   }
 
-  static findById(object: unknown) {
+  static findById(params: unknown) {
     return createInsertSchema(usersTable)
       .pick({
         id: true,
@@ -20,6 +20,28 @@ export class UserValidator {
       .required({
         id: true,
       })
-      .parse(object)
+      .parse(params)
+  }
+
+  static update(body: unknown, params: unknown) {
+    return {
+      body: createInsertSchema(usersTable)
+        .omit({
+          id: true,
+          created_at: true,
+          updated_at: true,
+        })
+        .partial()
+        .parse(body),
+
+      params: createInsertSchema(usersTable)
+        .pick({
+          id: true,
+        })
+        .required({
+          id: true,
+        })
+        .parse(params),
+    }
   }
 }

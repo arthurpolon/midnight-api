@@ -5,6 +5,9 @@ export const usersTable = pgTable('users', {
   name: varchar({ length: 255 }).notNull(),
   email: varchar({ length: 255 }).notNull().unique(),
 
-  updated_at: timestamp().defaultNow().notNull(),
   created_at: timestamp().defaultNow().notNull(),
+  updated_at: timestamp()
+    .defaultNow()
+    .notNull()
+    .$onUpdate(() => new Date()),
 })
