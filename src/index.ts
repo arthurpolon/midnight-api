@@ -1,5 +1,4 @@
 // index.js
-import { env } from '#lib/env.js'
 import { ErrorMiddleware } from '#modules/error/middleware.js'
 import { registerUsersModule } from '#modules/users/index.js'
 import express from 'express'
@@ -12,7 +11,7 @@ registerUsersModule(app, '/users')
 
 app.use(ErrorMiddleware)
 
-const port = env.PORT
+const port = 3000
 app.listen(port, (error) => {
   if (error) {
     console.error(`Error starting server: ${error.message}`)

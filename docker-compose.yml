@@ -1,6 +1,29 @@
-version: '3.8'
-
 services:
+  api:
+    build:
+      context: .
+    env_file: '.env'
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@postgres:5432/postgres
+    ports:
+      - 3000:3000
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+
+  migrator:
+    build:
+      context: .
+      target: build
+    env_file: '.env'
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@postgres:5432/postgres
+    restart: 'no'
+    command: npm run db:migrate
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   postgres:
     image: postgres:17
     container_name: postgres
@@ -11,6 +34,11 @@ services:
       POSTGRES_DB: postgres
     ports:
       - '5432:5432'
+    healthcheck:
+      test: ['CMD', 'pg_isready']
+      interval: 10s
+      timeout: 5s
+      retries: 5
     volumes:
       - pgdata:/var/lib/postgresql/data
 
