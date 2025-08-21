@@ -1,5 +1,6 @@
 // index.js
 import { env } from '#lib/env.js'
+import { ErrorMiddleware } from '#modules/error/middleware.js'
 import { registerUsersModule } from '#modules/users/index.js'
 import express from 'express'
 import './db/client.js'
@@ -8,6 +9,8 @@ const app = express()
 app.use(express.json())
 
 registerUsersModule(app, '/users')
+
+app.use(ErrorMiddleware)
 
 const port = env.PORT
 app.listen(port, (error) => {
