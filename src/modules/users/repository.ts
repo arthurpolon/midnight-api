@@ -34,4 +34,8 @@ export class UsersRepository {
 
     return updatedUser
   }
+
+  async delete(id: string) {
+    await db.delete(users).where(eq(users.id, id))
+  }
 }

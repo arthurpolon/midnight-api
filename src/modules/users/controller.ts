@@ -49,5 +49,11 @@ export class UsersController {
     return res.json(updatedUser)
   }
 
-  async delete(req: Request, res: Response) {}
+  async delete(req: Request, res: Response) {
+    const params = UserValidator.delete(req.params)
+
+    await this.repo.delete(params.id)
+
+    return res.status(204).send()
+  }
 }

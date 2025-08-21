@@ -44,4 +44,15 @@ export class UserValidator {
         .parse(params),
     }
   }
+
+  static delete(params: unknown) {
+    return createInsertSchema(usersTable)
+      .pick({
+        id: true,
+      })
+      .required({
+        id: true,
+      })
+      .parse(params)
+  }
 }
